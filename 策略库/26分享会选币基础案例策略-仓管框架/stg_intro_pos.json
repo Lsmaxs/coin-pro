@@ -1,0 +1,194 @@
+[
+  {
+    "name": "26年基础策略1-多头单币",
+    "info": {
+      "策略直播": [],
+      "论坛帖子":[],
+      "相关船队":[],
+      "策略说明": "选择某个币种做多",
+      "使用案例": {
+        "name": "多头单币",
+        "strategy_list": [
+          {
+            "strategy": "基础策略1-多头单币",
+            "offset_list": [0],
+            "hold_period": "1H",
+            "market": "spot_spot",
+            "cap_weight": 1,
+            "long_cap_weight": 1,
+            "short_cap_weight": 0,
+            "long_select_coin_num": 1,
+            "short_select_coin_num": 0,
+            "factor_list": [
+                ["OnlySymbol", false, "ZEC-USDT", 1]
+            ],
+            "use_custom_func": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "26年基础策略2-多头全市场",
+    "info": {
+      "策略直播": [],
+      "论坛帖子":[],
+      "相关船队":[],
+      "策略说明": "选择全市场币种做多",
+      "使用案例": {
+        "name": "多头全市场",
+        "strategy_list": [
+          {
+            "strategy": "基础策略2-多头全市场",
+            "offset_list": [0],
+            "hold_period": "1H",
+            "market": "mix_swap",
+            "cap_weight": 1,
+            "long_cap_weight": 1,
+            "short_cap_weight": 0,
+            "long_select_coin_num": 999,
+            "short_select_coin_num": 0,
+            "factor_list": [
+                ["LowPrice", false, 1, 1]
+            ],
+            "use_custom_func": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "26年基础策略3-空头",
+    "info": {
+      "策略直播": [],
+      "论坛帖子":[],
+      "相关船队":[],
+      "策略说明": "根据因子选择高价币做空",
+      "使用案例": {
+        "name": "空头",
+        "strategy_list": [
+          {
+            "strategy": "26年基础策略3-空头",
+            "offset_list": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+            "hold_period": "24H",
+            "market": "swap_swap",
+            "cap_weight": 1,
+            "long_cap_weight": 0,
+            "short_cap_weight": 1,
+            "long_select_coin_num": 0,
+            "short_select_coin_num": 0.1,
+            "factor_list": [
+                ["LowPrice", true, 360, 1]
+            ],
+            "filter_list": [
+                ["PctChange", 360, "pct:<0.5"]
+            ],
+            "use_custom_func": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "26年基础策略5-中性",
+    "info": {
+      "策略直播": [],
+      "论坛帖子":[],
+      "相关船队":[],
+      "策略说明": "同时选币做多和选币做空，组成中性策略",
+      "使用案例": {
+        "name": "中性",
+        "strategy_list": [
+          {
+            "strategy": "26年基础策略5-中性",
+            "offset_list": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+            "hold_period": "24H",
+            "market": "swap_swap",
+            "cap_weight": 1,
+            "long_cap_weight": 1,
+            "short_cap_weight": 1,
+            "long_select_coin_num": 0.1,
+            "short_select_coin_num": 0.1,
+            "long_factor_list": [
+                ["LowPrice", true, 360, 1]
+            ],
+            "long_filter_list": [
+                ["PctChange", 360, "pct:<0.5"]
+            ],
+            "short_factor_list": [
+                ["LowPrice", true, 360, 1]
+            ],
+            "short_filter_list": [
+                ["Bias", 360, "pct:<0.5"]
+            ],
+            "use_custom_func": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "26年基础策略6-横截面",
+    "info": {
+      "策略直播": [],
+      "论坛帖子":[],
+      "相关船队":[],
+      "策略说明": "使用横截面因子选币做多",
+      "使用案例": {
+        "name": "横截面",
+        "strategy_list": [
+          {
+            "strategy": "26年基础策略6-横截面",
+            "offset_list": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+            "hold_period": "24H",
+            "market": "mix_swap",
+            "cap_weight": 1,
+            "long_cap_weight": 1,
+            "short_cap_weight": 0,
+            "long_select_coin_num": 0.1,
+            "short_select_coin_num": 0,
+            "factor_list": [
+                ["BiasRankDiff", true, 360, 1]
+            ],
+            "use_custom_func": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "26年基础策略7-后置过滤",
+    "info": {
+      "策略直播": [],
+      "论坛帖子":[],
+      "相关船队":[],
+      "策略说明": "选币之后，使用后置过滤再次筛选币种",
+      "使用案例": {
+        "name": "后置过滤",
+        "strategy_list": [
+          {
+            "strategy": "26年基础策略7-后置过滤",
+            "offset_list": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+            "hold_period": "24H",
+            "market": "swap_swap",
+            "cap_weight": 1,
+            "long_cap_weight": 0,
+            "short_cap_weight": 1,
+            "long_select_coin_num": 0,
+            "short_select_coin_num": 0.1,
+            "factor_list": [
+                ["LowPrice", true, 360, 1]
+            ],
+            "filter_list": [
+                ["PctChange", 360, "pct:<0.5"]
+            ],
+            "filter_list_post": [
+                ["LowPrice", 360, "val:>=50"]
+            ],
+            "use_custom_func": false
+          }
+        ]
+      }
+    }
+  }
+]
