@@ -7,6 +7,8 @@ __pycache__/
 # C extensions
 *.so
 
+*/.DS_Store
+.DS_Store
 # Distribution / packaging
 .Python
 build/
@@ -20,6 +22,8 @@ lib64/
 parts/
 sdist/
 var/
+data/
+logs/
 wheels/
 share/python-wheels/
 *.egg-info/
@@ -166,3 +170,5 @@ cython_debug/
 .idea/
 logs/
 data/
+position-mgmt_v2.1.1/.DS_Store
+.DS_Store
