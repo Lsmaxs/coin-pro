@@ -135,7 +135,10 @@ class CandleFileManager(CandleFileReader):
     def save_ready(self, symbol, run_time):
         old_ready_file_paths = glob(os.path.join(self.base_dir, f'{symbol}_*.ready'))
         for p in old_ready_file_paths:
-            os.remove(p)
+            try:
+                os.remove(p)
+            except FileNotFoundError:
+                pass
 
         if run_time is not None:
             ready_file_path = self.format_ready_file_path(symbol, run_time)

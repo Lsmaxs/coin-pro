@@ -12,13 +12,13 @@ import os
 """
 
 # 葫芦 id
-uuid = ''
+uuid = 'b4b5aac5e26e308587f0144bf58b5123'
 
 # apikey
-api_key = ''
+api_key = 'TC7EELFXYR17QIYXIMRDBTEOZBCN2UE7'
 
 # 存放 B 圈回测数据的目录位置（不要与 `股票客户端` 路径相同，会污染数据）
-fuel_data_path = '/XXXX/data'
+fuel_data_path = '/Users/sean/quant/BQdataBase'
 
 # 代理信息(境外更新数据网络不好时，可以尝试配置一下代理)
 proxies = {}

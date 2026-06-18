@@ -77,6 +77,9 @@ class BinanceBaseApi:
     Binance API 的基类，封装了与币安API交互的通用逻辑。
     '''
 
+    # 子类可覆盖，提供备用域名列表
+    PREFIXES = []
+
     def __init__(self, session: aiohttp.ClientSession, proxy: str) -> None:
         '''
         初始化 BinanceBaseApi 类。
@@ -115,9 +118,16 @@ class BinanceBaseApi:
             txt = await response.text()
             raise BinanceRequestException(f'Invalid Response: {txt}')
 
+    def _get_prefixes(self):
+        '''获取可用的域名前缀列表'''
+        if self.PREFIXES:
+            return self.PREFIXES
+        prefix = getattr(self, 'PREFIX', None)
+        return [prefix] if prefix else []
+
     async def _aio_get(self, url, params):
         '''
-        发送异步GET请求。
+        发送异步GET请求，支持多域名自动切换。
 
         参数:
             url (str): 请求的URL。
@@ -128,9 +138,28 @@ class BinanceBaseApi:
         '''
         if params is None:
             params = {}
-        # 发送GET请求并处理响应
-        async with self.session.get(url, params=params, proxy=self.proxy) as resp:
-            return await self._handle_response(resp)
+
+        prefixes = self._get_prefixes()
+        if len(prefixes) <= 1:
+            async with self.session.get(url, params=params, proxy=self.proxy) as resp:
+                return await self._handle_response(resp)
+
+        first_prefix = prefixes[0]
+        if not url.startswith(first_prefix):
+            async with self.session.get(url, params=params, proxy=self.proxy) as resp:
+                return await self._handle_response(resp)
+
+        path = url[len(first_prefix):]
+        last_error = None
+        for prefix in prefixes:
+            full_url = f'{prefix}{path}'
+            try:
+                async with self.session.get(full_url, params=params, proxy=self.proxy) as resp:
+                    return await self._handle_response(resp)
+            except (aiohttp.ClientConnectorError, ConnectionError, OSError) as e:
+                last_error = e
+                continue
+        raise last_error
 
     async def _aio_post(self, url, params):
         '''
@@ -209,8 +238,14 @@ class BinanceMarketUMFapi(BinanceBaseMarketApi):
     用于访问币安 USDⓈ-M 期货市场的 API 接口。
     """
 
-    # USDⓈ-M 期货 API 的基础 URL
-    PREFIX = 'https://fapi.binance.com/fapi'
+    # USDⓈ-M 期货 API 的基础 URL（含备用域名）
+    PREFIXES = [
+        'https://fapi.binance.com/fapi',
+        'https://fapi1.binance.com/fapi',
+        'https://fapi2.binance.com/fapi',
+        'https://fapi3.binance.com/fapi',
+    ]
+    PREFIX = PREFIXES[0]
 
     # 高效获取 K 线数据的权重值
     WEIGHT_EFFICIENT_ONCE_CANDLES = 499
@@ -225,11 +260,18 @@ class BinanceMarketUMFapi(BinanceBaseMarketApi):
         返回:
             Tuple[int, int]: 包含服务器时间戳和已消耗权重的元组。
         """
-        url = f'{self.PREFIX}/v1/time'
-        async with self.session.get(url, proxy=self.proxy) as resp:
-            weight = int(resp.headers['X-MBX-USED-WEIGHT-1M'])
-            timestamp = (await resp.json())['serverTime']
-        return timestamp, weight
+        last_error = None
+        for prefix in self.PREFIXES:
+            url = f'{prefix}/v1/time'
+            try:
+                async with self.session.get(url, proxy=self.proxy) as resp:
+                    weight = int(resp.headers['X-MBX-USED-WEIGHT-1M'])
+                    timestamp = (await resp.json())['serverTime']
+                return timestamp, weight
+            except (aiohttp.ClientConnectorError, ConnectionError, OSError) as e:
+                last_error = e
+                continue
+        raise last_error
 
     async def aioreq_klines(self, **kwargs) -> list:
         """
@@ -301,8 +343,14 @@ class BinanceMarketCMDapi(BinanceBaseMarketApi):
     用于访问币安 COIN-M 期货市场的 API 接口。
     """
 
-    # COIN-M 期货 API 的基础 URL
-    PREFIX = 'https://dapi.binance.com/dapi'
+    # COIN-M 期货 API 的基础 URL（含备用域名）
+    PREFIXES = [
+        'https://dapi.binance.com/dapi',
+        'https://dapi1.binance.com/dapi',
+        'https://dapi2.binance.com/dapi',
+        'https://dapi3.binance.com/dapi',
+    ]
+    PREFIX = PREFIXES[0]
 
     # 高效获取 K 线数据的权重值
     WEIGHT_EFFICIENT_ONCE_CANDLES = 499
@@ -317,11 +365,18 @@ class BinanceMarketCMDapi(BinanceBaseMarketApi):
         返回:
             Tuple[int, int]: 包含服务器时间戳和已消耗权重的元组。
         """
-        url = f'{self.PREFIX}/v1/time'
-        async with self.session.get(url, proxy=self.proxy) as resp:
-            weight = int(resp.headers['X-MBX-USED-WEIGHT-1M'])
-            timestamp = (await resp.json())['serverTime']
-        return timestamp, weight
+        last_error = None
+        for prefix in self.PREFIXES:
+            url = f'{prefix}/v1/time'
+            try:
+                async with self.session.get(url, proxy=self.proxy) as resp:
+                    weight = int(resp.headers['X-MBX-USED-WEIGHT-1M'])
+                    timestamp = (await resp.json())['serverTime']
+                return timestamp, weight
+            except (aiohttp.ClientConnectorError, ConnectionError, OSError) as e:
+                last_error = e
+                continue
+        raise last_error
 
     async def aioreq_klines(self, **kwargs) -> list:
         """
@@ -380,8 +435,16 @@ class BinanceMarketSpotApi(BinanceBaseMarketApi):
     用于访问币安现货市场的 API 接口。
     """
 
-    # 现货 API 的基础 URL
-    PREFIX = 'https://api.binance.com/api'
+    # 现货 API 的基础 URL（含备用域名）
+    PREFIXES = [
+        'https://api.binance.me/api',
+        'https://data-api.binance.vision/api',
+        'https://api.binance.com/api',
+        'https://api1.binance.com/api',
+        'https://api2.binance.com/api',
+        'https://api3.binance.com/api',
+    ]
+    PREFIX = PREFIXES[0]
 
     # 高效获取 K 线数据的权重值
     WEIGHT_EFFICIENT_ONCE_CANDLES = 1000
@@ -396,11 +459,18 @@ class BinanceMarketSpotApi(BinanceBaseMarketApi):
         返回:
             Tuple[int, int]: 包含服务器时间戳和已消耗权重的元组。
         """
-        url = f'{self.PREFIX}/v3/time'
-        async with self.session.get(url, proxy=self.proxy) as resp:
-            weight = int(resp.headers['X-MBX-USED-WEIGHT-1M'])
-            timestamp = (await resp.json())['serverTime']
-        return timestamp, weight
+        last_error = None
+        for prefix in self.PREFIXES:
+            url = f'{prefix}/v3/time'
+            try:
+                async with self.session.get(url, proxy=self.proxy) as resp:
+                    weight = int(resp.headers['X-MBX-USED-WEIGHT-1M'])
+                    timestamp = (await resp.json())['serverTime']
+                return timestamp, weight
+            except (aiohttp.ClientConnectorError, ConnectionError, OSError) as e:
+                last_error = e
+                continue
+        raise last_error
 
     async def aioreq_klines(self, **kwargs):
         """

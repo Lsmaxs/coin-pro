@@ -443,6 +443,7 @@ def create_bmac_handle_from_config() -> BmacHandle:
         coin_cap_handle=coin_cap_handle,
         proxy=bmac_config.proxy,
         enabled_hour_offsets=bmac_config.enabled_hour_offsets,
+        http_timeout_sec=getattr(bmac_config, 'http_timeout_sec', 15),
     )
 
 

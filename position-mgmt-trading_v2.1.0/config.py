@@ -20,12 +20,12 @@ from core.utils.path_kit import get_folder_path, get_file_path
 # ====================================================================================================
 # ** 数据配置 **
 # ====================================================================================================
-realtime_data_path = r'D:\coin-realtime-data\data'  # 实盘数据路径
+realtime_data_path = "/Users/sean/quant/dataCenterTrading/data"  # 实盘数据路径
 # 全局报错机器人通知
 # - 创建企业微信机器人 参考帖子: https://bbs.quantclass.cn/thread/10975
 # - 配置案例  https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxxxxxxxxxxxxxxxxx
-error_webhook_url = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key='
-is_simulate = "debug"  # debug, simulate, none。 debug：等同于 is_debug=True；simulate: 模拟盘；none：等同于 is_debug=False 实盘模式
+error_webhook_url = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d42715b1-59e0-49ef-9b39-28f8b336a6d9'
+is_simulate = "simulate"  # debug, simulate, none。 debug：等同于 is_debug=True；simulate: 模拟盘；none：等同于 is_debug=False 实盘模式
 
 # ====================================================================================================
 # ** 实盘账户配置 **

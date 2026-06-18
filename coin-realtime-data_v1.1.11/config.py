@@ -13,7 +13,7 @@ kline_count_1h = 2000
 # 全局报错机器人通知
 # - 创建企业微信机器人 参考帖子: https://bbs.quantclass.cn/thread/10975
 # - 配置案例  https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxxxxxxxxxxxxxxxxx
-error_webhook_url = ''
+error_webhook_url = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d42715b1-59e0-49ef-9b39-28f8b336a6d9'
 # 数据存放路径，默认在项目目录的data文件夹
 storage_path = get_folder_path('data')
 
@@ -27,7 +27,7 @@ storage_path = get_folder_path('data')
 use_api = {
     # **使用API来更新K线**
     # 会使用DATA API服务来更新K线
-    'kline': False,
+    'kline': True,
 
     # **使用API来更新市值数据**
     # 使用DATA API服务来更新CoinCap数据
@@ -37,9 +37,9 @@ use_api = {
     'coin_cap': False,
 }
 # 个人中心里面的葫芦id。（网址：https://www.quantclass.cn/login）
-data_api_uuid = ''
+data_api_uuid = 'b4b5aac5e26e308587f0144bf58b5123'
 # 个人中心里面的api_key配置。（网址：https://www.quantclass.cn/login）
-data_api_key = ''
+data_api_key = 'TC7EELFXYR17QIYXIMRDBTEOZBCN2UE7'
 
 # ====================================================================================================
 # ** 其他配置 **
@@ -52,8 +52,8 @@ proxy = None
 # 只更新部分分钟偏移（hour_offset），可有效节省你的硬盘，
 # 当然如果你配置了新的hour_offset策略，需要同步更新数据中心这边的配置
 # 默认所有的offset都需要更新，kline_count_1h=25000，大概占用68GB存储
-enabled_hour_offsets = ('0m', '5m', '10m', '15m', '20m', '25m', '30m', '35m', '40m', '45m', '50m', '55m')
-
+# enabled_hour_offsets = ('0m', '5m', '10m', '15m', '20m', '25m', '30m', '35m', '40m', '45m', '50m', '55m')
+enabled_hour_offsets = ("0m", '15m', '30m', '55m')
 # Base 周期，通常设为 5m，与 Data API 一致
 base_interval = '5m'
 

@@ -13,11 +13,11 @@ def init_offset_dirs(offset_candle_mgr_map: dict):
 def ensure_dir(dir_path, remove_exist=True):
     if os.path.exists(dir_path):
         if remove_exist:
-            shutil.rmtree(dir_path)
+            shutil.rmtree(dir_path, ignore_errors=True)
         else:
             return
 
-    os.makedirs(dir_path)
+    os.makedirs(dir_path, exist_ok=True)
 
 
 def init_dirs(handle: BmacHandle):
